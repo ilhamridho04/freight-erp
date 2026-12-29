@@ -100,7 +100,7 @@ class Payment extends Model
                 ->sortable(),
             TextColumn::make('amount')
                 ->numeric(decimalPlaces: 2)
-                ->suffix(' AED')
+                ->suffix(' '.config('company.currency'))
                 ->sortable(),
             ...HasTimestampsAndUsers::timestampsWithUsers(false),
         ];

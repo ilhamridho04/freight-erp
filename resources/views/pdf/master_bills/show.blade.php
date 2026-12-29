@@ -1,3 +1,4 @@
+@use('App\Support\Format')
 @extends('pdf.layouts.document')
 
 @section('content')
@@ -30,7 +31,7 @@
                 <div class="panel">
                     <table width="100%" cellpadding="0" cellspacing="0">
                         <tr><td class="muted">Console</td><td class="text-right strong">{{ $masterBill->console }}</td></tr>
-                        <tr><td class="muted">Date</td><td class="text-right">{{ $masterBill->date?->format('d M Y H:i') }}</td></tr>
+                        <tr><td class="muted">Date</td><td class="text-right">{{ Format::dateTime($masterBill->date) }}</td></tr>
                         @if ($masterBill->vessel)
                             <tr>
                                 <td class="muted">Vessel</td>
@@ -60,13 +61,13 @@
                             <tr><td class="muted">Destination</td><td class="text-right">{{ $masterBill->destination->name }} ({{ $masterBill->destination->code }})</td></tr>
                         @endif
                         @if ($masterBill->etd)
-                            <tr><td class="muted">ETD</td><td class="text-right">{{ $masterBill->etd->format('d M Y') }}</td></tr>
+                            <tr><td class="muted">ETD</td><td class="text-right">{{ Format::date($masterBill->etd) }}</td></tr>
                         @endif
                         @if ($masterBill->eta)
-                            <tr><td class="muted">ETA</td><td class="text-right">{{ $masterBill->eta->format('d M Y') }}</td></tr>
+                            <tr><td class="muted">ETA</td><td class="text-right">{{ Format::date($masterBill->eta) }}</td></tr>
                         @endif
                         @if ($masterBill->ata)
-                            <tr><td class="muted">ATA</td><td class="text-right">{{ $masterBill->ata->format('d M Y') }}</td></tr>
+                            <tr><td class="muted">ATA</td><td class="text-right">{{ Format::date($masterBill->ata) }}</td></tr>
                         @endif
                     </table>
                 </div>
@@ -80,7 +81,7 @@
         <tr>
             <td width="25%" valign="top"><div class="panel"><p class="muted">Containers</p><p class="strong" style="font-size: 16px;">{{ $totals['containers'] }}</p></div></td>
             <td width="25%" valign="top"><div class="panel"><p class="muted">House Bills</p><p class="strong" style="font-size: 16px;">{{ $totals['house_bills'] }}</p></div></td>
-            <td width="25%" valign="top"><div class="panel"><p class="muted">Packages</p><p class="strong" style="font-size: 16px;">{{ number_format($totals['packages'], 0) }}</p></div></td>
+            <td width="25%" valign="top"><div class="panel"><p class="muted">Packages</p><p class="strong" style="font-size: 16px;">{{ Format::number($totals['packages'], 0) }}</p></div></td>
             <td width="25%" valign="top"><div class="panel"><p class="muted">Vehicles</p><p class="strong" style="font-size: 16px;">{{ $totals['vehicles'] }}</p></div></td>
         </tr>
     </table>
@@ -89,8 +90,8 @@
 
     <table width="100%" cellpadding="0" cellspacing="0">
         <tr>
-            <td width="50%" valign="top"><div class="panel"><p class="muted">Total Weight</p><p class="strong">{{ number_format($totals['gross_weight'], 2) }} KG</p></div></td>
-            <td width="50%" valign="top"><div class="panel"><p class="muted">Total Volume</p><p class="strong">{{ number_format($totals['volume'], 2) }} M3</p></div></td>
+            <td width="50%" valign="top"><div class="panel"><p class="muted">Total Weight</p><p class="strong">{{ Format::number($totals['gross_weight']) }} KG</p></div></td>
+            <td width="50%" valign="top"><div class="panel"><p class="muted">Total Volume</p><p class="strong">{{ Format::number($totals['volume']) }} M3</p></div></td>
         </tr>
     </table>
 
@@ -111,7 +112,7 @@
                     <td>{{ $houseBill->customer->name }}</td>
                     <td class="text-center">{{ $houseBill->containers_count ?? $houseBill->containers->count() }}</td>
                     <td class="text-center">{{ $houseBill->containers->sum('packages') }}</td>
-                    <td class="text-right">{{ number_format($houseBill->containers->sum('gross_weight'), 2) }}</td>
+                    <td class="text-right">{{ Format::number($houseBill->containers->sum('gross_weight')) }}</td>
                 </tr>
             @empty
                 <tr><td colspan="5" class="text-center muted">No house bills</td></tr>

@@ -7,6 +7,8 @@ use App\Traits\DeleteTrait;
 use App\Traits\LogTraits;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Tables\Columns\TextColumn;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -84,17 +86,30 @@ class InvoiceItem extends Model
             TextInput::make('quantity')
                 ->required()
                 ->numeric()
-                ->default(1),
+                ->default(1)
+                ->live(onBlur: true)
+                ->afterStateUpdated(fn (Get $get, Set $set) => $set('vat', static::calculateVat($get('quantity'), $get('amount')))),
             TextInput::make('amount')
                 ->required()
                 ->numeric()
-                ->suffix('AED')
-                ->inputMode('decimal'),
+                ->suffix(config('company.currency'))
+                ->inputMode('decimal')
+                ->live(onBlur: true)
+                ->afterStateUpdated(fn (Get $get, Set $set) => $set('vat', static::calculateVat($get('quantity'), $get('amount')))),
             TextInput::make('vat')
                 ->numeric()
-                ->suffix('AED')
-                ->default(0),
+                ->suffix(config('company.currency'))
+                ->default(0)
+                ->helperText('Otomatis dari rate PPN di Pengaturan Perusahaan; tetap bisa diubah manual.'),
         ];
+    }
+
+    /**
+     * Calculate the PPN amount for a line using the configured rate.
+     */
+    public static function calculateVat(mixed $quantity, mixed $amount): float
+    {
+        return round((float) $quantity * (float) $amount * (float) config('tax.ppn_rate', 0.11), 2);
     }
 
     public static function columns(): array
@@ -110,11 +125,11 @@ class InvoiceItem extends Model
                 ->sortable(),
             TextColumn::make('amount')
                 ->numeric(decimalPlaces: 2)
-                ->suffix(' AED')
+                ->suffix(' '.config('company.currency'))
                 ->sortable(),
             TextColumn::make('vat')
                 ->numeric(decimalPlaces: 2)
-                ->suffix(' AED')
+                ->suffix(' '.config('company.currency'))
                 ->sortable(),
         ];
     }

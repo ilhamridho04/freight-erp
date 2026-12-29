@@ -1,3 +1,4 @@
+@use('App\Support\Format')
 @extends('pdf.layouts.document')
 
 @section('content')
@@ -44,8 +45,8 @@
                     @if ($company['email'])
                         Email: {{ $company['email'] }}<br>
                     @endif
-                    @if ($company['trn'])
-                        TRN: {{ $company['trn'] }}
+                    @if ($company['npwp'])
+                        NPWP: {{ $company['npwp'] }}
                     @endif
                 </p>
             </td>
@@ -54,7 +55,7 @@
                 <p class="doc-subtitle"># {{ $advice->advice_number ?? $advice->invoice_number }}</p>
                 @if ($advice->advice_date ?? $advice->invoice_date)
                     <p class="doc-subtitle">
-                        {{ ($advice->advice_date ?? $advice->invoice_date)->format('d M Y') }}</p>
+                        {{ Format::date($advice->advice_date ?? $advice->invoice_date) }}</p>
                 @endif
             </td>
         </tr>
@@ -119,7 +120,7 @@
                             <tr>
                                 <td class="muted">Due Date</td>
                                 <td class="text-right strong">
-                                    {{ $advice->due_date->format('d M Y') }}</td>
+                                    {{ Format::date($advice->due_date) }}</td>
                             </tr>
                         @endif
                         <tr>
@@ -158,7 +159,7 @@
                 <th width="35%">Description</th>
                 <th width="10%" class="text-center">Qty</th>
                 <th width="15%" class="text-right">Unit Price</th>
-                <th width="15%" class="text-right">VAT</th>
+                <th width="15%" class="text-right">PPN</th>
                 <th width="20%" class="text-right">Amount</th>
             </tr>
         </thead>
@@ -169,11 +170,11 @@
                     <td>{{ $line['description'] }}</td>
                     <td class="text-center">{{ $line['quantity'] }}</td>
                     <td class="text-right">
-                        {{ number_format($line['unit_price'], 2) }}</td>
-                    <td class="text-right">{{ number_format($line['vat'], 2) }}
+                        {{ Format::money($line['unit_price']) }}</td>
+                    <td class="text-right">{{ Format::money($line['vat']) }}
                     </td>
                     <td class="text-right strong">
-                        {{ number_format($line['line_total'], 2) }}</td>
+                        {{ Format::money($line['line_total']) }}</td>
                 </tr>
             @empty
                 <tr>
@@ -196,10 +197,10 @@
                                 <tr>
                                     <td class="muted">
                                         {{ $payment->payment_reference }}
-                                        ({{ $payment->date?->format('d M Y') }})
+                                        ({{ Format::date($payment->date) }})
                                     </td>
                                     <td class="text-right strong">
-                                        {{ number_format((float) $payment->amount, 2) }}
+                                        {{ Format::money((float) $payment->amount) }}
                                         AED</td>
                                 </tr>
                             @endforeach
@@ -210,32 +211,32 @@
             <td width="45%" valign="top">
                 <table class="totals-table" cellpadding="0" cellspacing="0">
                     <tr>
-                        <td class="label">Subtotal (excl. VAT)</td>
-                        <td class="amount">{{ number_format($subtotal, 2) }}
+                        <td class="label">Subtotal (excl. PPN)</td>
+                        <td class="amount">{{ Format::money($subtotal) }}
                             {{ $company['currency'] ?? 'AED' }}</td>
                     </tr>
                     <tr>
-                        <td class="label">VAT</td>
+                        <td class="label">PPN {{ round(config('tax.ppn_rate') * 100, 2) }}%</td>
                         <td class="amount">
-                            {{ number_format($vat_total ?? ($vatTotal ?? 0), 2) }}
+                            {{ Format::money($vat_total ?? ($vatTotal ?? 0)) }}
                             {{ $company['currency'] ?? 'AED' }}</td>
                     </tr>
                     <tr class="grand">
                         <td class="label strong">Total Payable</td>
-                        <td class="amount">{{ number_format($grand_total, 2) }}
+                        <td class="amount">{{ Format::money($grand_total) }}
                             {{ $company['currency'] ?? 'AED' }}</td>
                     </tr>
                     @if ($total_paid > 0)
                         <tr>
                             <td class="label">Paid</td>
                             <td class="amount" style="color: #166534;">-
-                                {{ number_format($total_paid, 2) }}
+                                {{ Format::money($total_paid) }}
                                 {{ $company['currency'] ?? 'AED' }}</td>
                         </tr>
                         <tr>
                             <td class="label strong">Balance Due</td>
                             <td class="amount" style="color: #991b1b;">
-                                {{ number_format($total_remaining, 2) }}
+                                {{ Format::money($total_remaining) }}
                                 {{ $company['currency'] ?? 'AED' }}</td>
                         </tr>
                     @endif

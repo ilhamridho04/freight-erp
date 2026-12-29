@@ -116,8 +116,8 @@
         @yield('content')
         <div class="footer">
             {{ config('company.name') }}
-            @if (config('company.trn'))
-                &mdash; TRN: {{ config('company.trn') }}
+            @if (config('company.npwp'))
+                &mdash; NPWP: {{ config('company.npwp') }}
             @endif
             @if (config('company.phone'))
                 &mdash; {{ config('company.phone') }}

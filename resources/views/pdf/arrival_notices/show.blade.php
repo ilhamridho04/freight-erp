@@ -1,3 +1,4 @@
+@use('App\Support\Format')
 @extends('pdf.layouts.document')
 
 @section('content')
@@ -40,8 +41,8 @@
                     @if ($company['email'])
                         Email: {{ $company['email'] }}<br>
                     @endif
-                    @if ($company['trn'])
-                        TRN: {{ $company['trn'] }}
+                    @if ($company['npwp'])
+                        NPWP: {{ $company['npwp'] }}
                     @endif
                 </p>
             </td>
@@ -59,7 +60,7 @@
                     </p>
                 @endif
                 <p class="doc-subtitle">Date:
-                    {{ ($noticeDate ?? now())->format('d M Y') }}</p>
+                    {{ Format::date($noticeDate ?? now()) }}</p>
             </td>
         </tr>
     </table>
@@ -201,20 +202,20 @@
                             <tr>
                                 <td class="muted">ETD (Departure)</td>
                                 <td class="text-right">
-                                    {{ $masterBill->etd->format('d M Y') }}</td>
+                                    {{ Format::date($masterBill->etd) }}</td>
                             </tr>
                         @endif
                         @if ($masterBill->eta)
                             <tr>
                                 <td class="muted">ETA (Estimated Arrival)</td>
                                 <td class="text-right">
-                                    {{ $masterBill->eta->format('d M Y') }}</td>
+                                    {{ Format::date($masterBill->eta) }}</td>
                             </tr>
                         @endif
                         <tr>
                             <td class="muted strong">ATA (Actual Arrival)</td>
                             <td class="text-right strong" style="color: #0f766e;">
-                                {{ $masterBill->ata ? $masterBill->ata->format('d M Y') : 'Pending Arrival' }}
+                                {{ $masterBill->ata ? Format::date($masterBill->ata) : 'Pending Arrival' }}
                             </td>
                         </tr>
                         <tr>
@@ -225,19 +226,19 @@
                         <tr>
                             <td class="muted">Total Packages</td>
                             <td class="text-right strong">
-                                {{ number_format($totals['packages']) }} PKG</td>
+                                {{ Format::number($totals['packages'], 0) }} PKG</td>
                         </tr>
                         <tr>
                             <td class="muted">Gross Weight</td>
                             <td class="text-right strong">
-                                {{ number_format($totals['gross_weight'], 2) }} KG
+                                {{ Format::number($totals['gross_weight']) }} KG
                             </td>
                         </tr>
                         @if ($totals['volume'] > 0)
                             <tr>
                                 <td class="muted">Total Volume</td>
                                 <td class="text-right strong">
-                                    {{ number_format($totals['volume'], 2) }} M3
+                                    {{ Format::number($totals['volume']) }} M3
                                 </td>
                             </tr>
                         @endif
@@ -281,12 +282,12 @@
                     <td>{{ $row->seal }}</td>
                     <td class="text-center">{{ $row->packages }}</td>
                     <td class="text-right">
-                        {{ $row->net_weight ? number_format((float) $row->net_weight, 2) : '—' }}
+                        {{ $row->net_weight ? Format::number((float) $row->net_weight) : '—' }}
                     </td>
                     <td class="text-right">
-                        {{ number_format((float) $row->gross_weight, 2) }}</td>
+                        {{ Format::number((float) $row->gross_weight) }}</td>
                     <td class="text-right">
-                        {{ $row->container?->volume ? number_format((float) $row->container->volume, 2) . ' M3' : '—' }}
+                        {{ $row->container?->volume ? Format::number((float) $row->container->volume) . ' M3' : '—' }}
                     </td>
                 </tr>
                 @if ($row->descriptions_of_goods)
@@ -378,7 +379,7 @@
                 </td>
                 <td width="40%" valign="bottom" class="text-right">
                     <p class="muted" style="margin: 0; font-size: 9px;">Generated
-                        on {{ now()->format('d M Y H:i') }}</p>
+                        on {{ Format::dateTime(now()) }}</p>
                 </td>
             </tr>
         </table>

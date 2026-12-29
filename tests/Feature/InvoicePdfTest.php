@@ -24,16 +24,16 @@ class InvoicePdfTest extends TestCase
 
     public function test_company_config_has_correct_details_and_bank_info(): void
     {
-        $this->assertEquals('ACME SHIPPING & LOGISTICS L.L.C', config('company.name'));
-        $this->assertStringContainsString('123 Logistics Boulevard, Suite 500', config('company.address'));
-        $this->assertEquals('+971 4 123 4567', config('company.phone'));
-        $this->assertEquals('info@acmelogistics.example.com', config('company.email'));
-        $this->assertEquals('Dubai', config('company.city'));
-        $this->assertEquals('UAE', config('company.country'));
+        $this->assertEquals('Esensial Global Forwarding', config('company.name'));
+        $this->assertStringContainsString('Tanjung Priok, Jakarta Utara', config('company.address'));
+        $this->assertEquals('', config('company.phone'));
+        $this->assertEquals('quote@esensiallog.com', config('company.email'));
+        $this->assertEquals('Jakarta Utara', config('company.city'));
+        $this->assertEquals('Indonesia', config('company.country'));
         $this->assertEquals('Demo Commercial Bank', config('company.bank.name'));
-        $this->assertEquals('ACME SHIPPING & LOGISTICS L.L.C', config('company.bank.account_title'));
+        $this->assertEquals('Esensial Global Forwarding', config('company.bank.account_title'));
         $this->assertEquals('12345678901234', config('company.bank.account_number'));
-        $this->assertEquals('AE120000001234567890123', config('company.bank.iban'));
+        $this->assertEquals('', config('company.bank.iban'));
         $this->assertEquals('DEMOAEAD', config('company.bank.swift'));
     }
 
@@ -48,15 +48,14 @@ class InvoicePdfTest extends TestCase
 
         $rendered = view('pdf.invoices.show', $viewData)->render();
 
-        $this->assertStringContainsString(e('ACME SHIPPING & LOGISTICS L.L.C'), $rendered);
-        $this->assertStringContainsString('123 Logistics Boulevard, Suite 500', $rendered);
-        $this->assertStringContainsString('+971 4 123 4567', $rendered);
-        $this->assertStringContainsString('info@acmelogistics.example.com', $rendered);
+        $this->assertStringContainsString(e('Esensial Global Forwarding'), $rendered);
+        $this->assertStringContainsString('Tanjung Priok, Jakarta Utara', $rendered);
+        $this->assertStringContainsString('quote@esensiallog.com', $rendered);
         $this->assertStringContainsString('Bank Details', $rendered);
         $this->assertStringContainsString('DEMOAEAD', $rendered);
-        $this->assertStringContainsString('AE120000001234567890123', $rendered);
+        $this->assertStringNotContainsString('IBAN', $rendered);
         $this->assertStringContainsString('12345678901234', $rendered);
-        $this->assertStringContainsString(e('ACME SHIPPING & LOGISTICS L.L.C'), $rendered);
+        $this->assertStringContainsString(e('Esensial Global Forwarding'), $rendered);
         $this->assertStringContainsString('Demo Commercial Bank', $rendered);
         $this->assertStringContainsString($invoice->houseBill->house_bill, $rendered);
         $this->assertNotEmpty($invoice->all_container_numbers);
@@ -76,8 +75,8 @@ class InvoicePdfTest extends TestCase
 
         $rendered = view('pdf.invoices.show', $viewData)->render();
 
-        $this->assertStringContainsString(e('ACME SHIPPING & LOGISTICS L.L.C'), $rendered);
-        $this->assertStringContainsString('info@acmelogistics.example.com', $rendered);
+        $this->assertStringContainsString(e('Esensial Global Forwarding'), $rendered);
+        $this->assertStringContainsString('quote@esensiallog.com', $rendered);
         $this->assertStringContainsString($invoice->customer->name, $rendered);
         $this->assertStringContainsString('House B/L', $rendered);
         $this->assertStringContainsString($invoice->houseBill->house_bill, $rendered);

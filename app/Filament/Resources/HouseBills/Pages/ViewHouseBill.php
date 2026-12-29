@@ -64,7 +64,7 @@ class ViewHouseBill extends ViewRecord
                 ->modalDescription(function (HouseBill $record): Htmlable|string {
                     $customerInfo = "{$record->customer?->name} ({$record->customer?->email})";
                     if ($record->arrival_notice_sent_at !== null) {
-                        $sentDate = $record->arrival_notice_sent_at->timezone('Asia/Dubai')->format('d M Y, h:i A');
+                        $sentDate = $record->arrival_notice_sent_at->timezone(config('app.timezone'))->format('d/m/Y H:i');
 
                         return new HtmlString(
                             '<div class="space-y-3 text-left">'.

@@ -1,3 +1,4 @@
+@use('App\Support\Format')
 @extends('pdf.layouts.document')
 
 @section('content')
@@ -123,7 +124,7 @@
                         <tr>
                             <td class="muted">Packages</td>
                             <td class="text-right strong">
-                                {{ number_format($totals['packages'], 0) }}</td>
+                                {{ Format::number($totals['packages'], 0) }}</td>
                         </tr>
                         <tr>
                             <td class="muted">Vehicles</td>
@@ -133,13 +134,13 @@
                         <tr>
                             <td class="muted">Gross Weight</td>
                             <td class="text-right strong">
-                                {{ number_format($totals['gross_weight'], 2) }} KG
+                                {{ Format::number($totals['gross_weight']) }} KG
                             </td>
                         </tr>
                         <tr>
                             <td class="muted">Volume</td>
                             <td class="text-right strong">
-                                {{ number_format($totals['volume'], 2) }} M3</td>
+                                {{ Format::number($totals['volume']) }} M3</td>
                         </tr>
                     </table>
                 </div>
@@ -167,9 +168,9 @@
                     <td>{{ $row->seal }}</td>
                     <td class="text-center">{{ $row->packages }}</td>
                     <td class="text-right">
-                        {{ number_format((float) $row->net_weight, 2) }}</td>
+                        {{ Format::number((float) $row->net_weight) }}</td>
                     <td class="text-right">
-                        {{ number_format((float) $row->gross_weight, 2) }}</td>
+                        {{ Format::number((float) $row->gross_weight) }}</td>
                     <td class="text-center">{{ $row->vehicles->count() }}</td>
                 </tr>
             @empty

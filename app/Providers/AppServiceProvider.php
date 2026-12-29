@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Setting;
 use App\Support\Pdf\DomPdfDriver;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -31,6 +32,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Setting::applyToConfig();
+
         Relation::enforceMorphMap([
             'user' => 'App\Models\User',
             'consignor' => 'App\Models\Consignor',
@@ -62,15 +65,15 @@ class AppServiceProvider extends ServiceProvider
         ]);
 
         DateTimePicker::configureUsing(function (DateTimePicker $component): void {
-            $component->timezone('Asia/Dubai');
+            $component->timezone(config('app.timezone'));
         });
 
         TextColumn::configureUsing(function (TextColumn $column): void {
-            $column->timezone('Asia/Dubai');
+            $column->timezone(config('app.timezone'));
         });
 
         TextEntry::configureUsing(function (TextEntry $entry): void {
-            $entry->timezone('Asia/Dubai');
+            $entry->timezone(config('app.timezone'));
         });
 
         DatePicker::configureUsing(function ($action) {

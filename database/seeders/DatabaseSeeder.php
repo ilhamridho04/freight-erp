@@ -13,6 +13,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(SettingsSeeder::class);
+
         $user = User::create([
             'first_name' => 'Admin',
             'last_name' => 'Admin',
